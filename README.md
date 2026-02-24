@@ -41,15 +41,22 @@ Pour masquer l'adresse IP publique et sécuriser les ports, nous utilisons un tu
 ### Installation
 
 1. **Cloner le dépôt et préparer les variables**
-
-   `git clone [https://github.com/imoocean/Infrastructure-Serveur-Minecraft.git](https://github.com/imoocean/Infrastructure-Serveur-Minecraft.git) /opt/crafty `
-   `cd /opt/crafty`
-   `cp .env.example .env`
+ ```bash 
+   git clone [https://github.com/imoocean/Infrastructure-Serveur-Minecraft.git](https://github.com/imoocean/Infrastructure-Serveur-Minecraft.git) /opt/crafty 
+```
+```bash 
+   cd /opt/crafty
+```
+```bash 
+   cp .env.example .env
+```
 Remplissez le fichier .env avec votre Token Cloudflare et les identifiants de votre NAS.
 
 2. **Démarrer les services Docker**
 
-   `docker compose up -d`
+ ```bash 
+   docker compose up -d
+```
 
 3. **Configuration du Modpack (Ex: Cobblemon Academy)**
 
