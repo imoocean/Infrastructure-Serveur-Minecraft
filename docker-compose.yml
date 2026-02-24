@@ -1,0 +1,24 @@
+services:
+  crafty:
+    image: registry.gitlab.com/crafty-controller/crafty-4:latest
+    container_name: crafty
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Paris
+    ports:
+      - "8000:8000" # Interface Web HTTPS
+      - "8443:8443" # HTTPS WebUI (Interface d'administration)
+      - "25565-25570:25565-25570" # Plage de ports pour tes serveurs Minecraft
+      - "8123:8123" # Port pour Dynmap (très utile pour des mods/plugins plus tard)
+    volumes:
+      - ./crafty_config:/crafty/app/config
+      - ./crafty_servers:/crafty/app/default_dir
+      - /opt/crafty/backups:/crafty/backups
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${CF_TOKEN}
